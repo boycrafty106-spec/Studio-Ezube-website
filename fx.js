@@ -1,0 +1,13 @@
+(function(){var d=document,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function add(c){var e=d.createElement("div");e.className=c;e.setAttribute("aria-hidden","true");d.body.appendChild(e);return e}
+var c=add("curtain"),bar=add("prog");
+function sc(){var m=d.documentElement.scrollHeight-innerHeight;bar.style.transform="scaleX("+(m>0?scrollY/m:0)+")"}addEventListener("scroll",sc,{passive:true});sc();
+d.addEventListener("click",function(e){var a=e.target.closest("a[href]");if(!a||still||a.target||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;var h=a.getAttribute("href");if(!/\.html?$/.test(h))return;e.preventDefault();c.classList.add("go");setTimeout(function(){location.href=h},450)});
+addEventListener("pageshow",function(e){if(e.persisted)c.classList.remove("go")});
+var io=new IntersectionObserver(function(l){l.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);var t=x.target;t.classList.add("in");var n=+t.dataset.n;if(n&&!still){var s=performance.now();(function f(now){var k=Math.min(1,(now-s)/1500);t.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(f)})(s)}})},{threshold:.1});
+d.querySelectorAll(".r,[data-n]").forEach(function(e){io.observe(e)});
+d.querySelectorAll("figure.wipe").forEach(function(f){var w=new IntersectionObserver(function(l){if(l[0].isIntersecting){f.classList.add("in");w.disconnect()}});w.observe(f.parentNode)});
+if(!still&&matchMedia("(hover:hover) and (pointer:fine)").matches){var L=add("lens");L.textContent="View";d.addEventListener("pointermove",function(e){L.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)";L.classList.toggle("on",!!e.target.closest("[data-lens],.shot"))});
+d.querySelectorAll(".btn").forEach(function(b){b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();b.style.translate=(e.clientX-r.left-r.width/2)*.2+"px "+(e.clientY-r.top-r.height/2)*.3+"px"});b.addEventListener("pointerleave",function(){b.style.translate=""})})}
+if(!d.getElementById("slider")){var b=d.getElementById("burger"),m=d.getElementById("menu");function set(v){m.classList.toggle("open",v);b.setAttribute("aria-expanded",v);d.body.style.overflow=v?"hidden":""}b.addEventListener("click",function(){set(!m.classList.contains("open"))});d.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});addEventListener("resize",function(){if(innerWidth>=1024)set(false)})}
+var f=d.getElementById("cf");if(f)f.addEventListener("submit",function(e){e.preventDefault();var v=new FormData(f);window.open("https://wa.me/919718666313?text="+encodeURIComponent("Name: "+v.get("n")+"\nPhone: "+v.get("p")+"\nBudget: "+v.get("b")+"\n"+v.get("m")),"_blank")})})();
